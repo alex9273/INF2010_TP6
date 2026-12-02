@@ -34,6 +34,7 @@ public final class Kruskal {
     public static List<Edge> computeMST(Graph graph) {
         // DONE : implanter l'algorithme de Kruskal.
         int v = graph.getVertexCount();
+        if (v <= 1) {return new ArrayList<>();}
 
         //   1. copier et trier les arêtes par poids croissant ;
         List<Edge> arretes = new ArrayList<>(graph.getEdges());
@@ -54,8 +55,8 @@ public final class Kruskal {
             }
         }
         //   4. arrêter à V - 1 arêtes ; signaler clairement un graphe non connexe.
-        if (v > 0 && mst.size() < v - 1) {
-            int composantes = v - mst.size();          // chaque arête retenue fusionne 2 composantes
+        if (mst.size() < v - 1) {
+            int composantes = v - mst.size(); 
             throw new IllegalArgumentException(
                 "Graphe non connexe : aucun arbre couvrant n'existe ("
                 + mst.size() + " arêtes retenues sur " + (v - 1)

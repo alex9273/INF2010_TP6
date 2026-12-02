@@ -2,8 +2,9 @@ package algorithms;
 
 import graph.Edge;
 import graph.Graph;
-
+import java.util.ArrayList;
 import java.util.List;
+import java.util.PriorityQueue;
 
 /**
  * Algorithme de Prim avec liste d'adjacence et file de priorité (monceau binaire).
@@ -35,12 +36,42 @@ public final class Prim {
      * @return les arêtes de l'arbre couvrant minimal
      */
     public static List<Edge> computeMST(Graph graph) {
-        // TODO : implanter l'algorithme de Prim.
+        // DONE : implanter l'algorithme de Prim.
+        int v = graph.getVertexCount();
+        if (v <= 1) {return new ArrayList<>();}
+
+        boolean[] visite = new boolean[v];
+        PriorityQueue<Edge> arretes = new PriorityQueue<>();
+        List<Edge> mst = new ArrayList<>();
+
         //   1. choisir un sommet de départ et le marquer comme visité ;
-        //   2. ajouter ses arêtes dans la file de priorité ;
-        //   3. retirer l'arête de poids minimal ; si elle mène à un sommet déjà visité, l'ignorer ;
-        //   4. sinon l'ajouter à l'arbre, visiter le nouveau sommet et ajouter ses arêtes candidates ;
-        //   5. répéter jusqu'à V - 1 arêtes ; signaler clairement un graphe non connexe.
-        throw new UnsupportedOperationException("TODO : Prim.computeMST() n'est pas encore implantée.");
+        int sommet = 0;
+
+        while (mst.size() < v - 1){
+            visite[sommet] = true;
+        
+            //   2. ajouter ses arêtes dans la file de priorité ;
+            arretes.addAll(graph.getNeighbors(sommet));
+
+            //   3. retirer l'arête de poids minimal ; si elle mène à un sommet déjà visité, l'ignorer ;
+            Edge arrete = arretes.poll();
+            while(arrete != null && visite[arrete.getDestination()]){
+                arrete = arretes.poll();
+            }
+            if(arrete == null) break;
+
+            //   4. sinon l'ajouter à l'arbre, visiter le nouveau sommet et ajouter ses arêtes candidates ;
+            mst.add(arrete);
+            sommet = arrete.getDestination();
+
+            //   5. répéter jusqu'à V - 1 arêtes ; signaler clairement un graphe non connexe.
+        }
+
+        if (mst.size() < v - 1) {
+            throw new IllegalArgumentException(
+                "Graphe non connexe : seulement " + (mst.size() + 1) + " sommets sur " + v
+                + " sont atteignables depuis le sommet 0 ; aucun arbre couvrant n'existe.");
+        }
+        return mst;
     }
 }
